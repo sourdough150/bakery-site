@@ -9,6 +9,19 @@ export type StorefrontCatalogResult = {
   error: string | null
 }
 
+export const SOCIAL_PLATFORMS = [
+  'instagram',
+  'facebook',
+  'tiktok',
+  'youtube',
+  'whatsapp',
+  'linkedin',
+  'x',
+] as const
+
+export type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number]
+export type StorefrontSocialLink = { platform: SocialPlatform; url: string }
+
 export type StorefrontSettings = {
   companyName: string
   logoUrl: string
@@ -17,6 +30,7 @@ export type StorefrontSettings = {
     phone: string
     address: string
   }
+  socialLinks: StorefrontSocialLink[]
 }
 
 export type StorefrontSettingsResult = {
@@ -28,6 +42,7 @@ const emptyStorefrontSettings = (): StorefrontSettings => ({
   companyName: '',
   logoUrl: '',
   contacts: { email: '', phone: '', address: '' },
+  socialLinks: [],
 })
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -51,6 +66,54 @@ function isSafeCloudinaryLogo(value: string) {
   }
 }
 
+const SOCIAL_PLATFORM_HOSTS: Record<SocialPlatform, string[]> = {
+  instagram: ['instagram.com'],
+  facebook: ['facebook.com'],
+  tiktok: ['tiktok.com'],
+  youtube: ['youtube.com'],
+  whatsapp: ['whatsapp.com', 'wa.me'],
+  linkedin: ['linkedin.com'],
+  x: ['x.com', 'twitter.com'],
+}
+
+function isSocialPlatform(value: unknown): value is SocialPlatform {
+  return typeof value === 'string'
+    && (SOCIAL_PLATFORMS as readonly string[]).includes(value)
+}
+
+function isSafeSocialLink(platform: SocialPlatform, value: string) {
+  if (!value || value.length > 300) return false
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:'
+      && !url.username
+      && !url.password
+      && !url.port
+      && !url.search
+      && !url.hash
+      && SOCIAL_PLATFORM_HOSTS[platform].some(
+        (host) => url.hostname === host || url.hostname.endsWith(`.${host}`),
+      )
+  } catch {
+    return false
+  }
+}
+
+function parseSocialLinks(value: unknown): StorefrontSocialLink[] {
+  if (!Array.isArray(value)) return []
+  const seen = new Set<SocialPlatform>()
+  return value.flatMap((item) => {
+    if (!isRecord(item) || !isSocialPlatform(item.platform)
+      || typeof item.url !== 'string'
+      || !isSafeSocialLink(item.platform, item.url)
+      || seen.has(item.platform)) {
+      return []
+    }
+    seen.add(item.platform)
+    return [{ platform: item.platform, url: item.url }]
+  })
+}
+
 function parseStorefrontSettings(value: unknown): StorefrontSettings {
   if (!isRecord(value)
     || typeof value.companyName !== 'string'
@@ -72,6 +135,7 @@ function parseStorefrontSettings(value: unknown): StorefrontSettings {
       phone: value.contacts.phone,
       address: value.contacts.address,
     },
+    socialLinks: parseSocialLinks(value.socialLinks),
   }
 }
 
