@@ -17,16 +17,10 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: [
-      {
-        url: "/logo.jpeg",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
+    icon: {
+      url: "/logo.jpeg",
+      type: "image/jpeg",
+    },
   },
 };
 
