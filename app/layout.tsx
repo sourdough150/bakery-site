@@ -13,6 +13,9 @@ import ServiceWorkerCleanup from "./service-worker-cleanup";
 import QueryProvider from "./query-provider";
 
 export const metadata: Metadata = {
+  verification: {
+    google: "BwtvijmS20Z7y3nUPJs4Xv1EgBv0f9EgcptqzX8TOW4",
+  },
   metadataBase: new URL(SITE_URL),
   title: {
     default: `${SITE_NAME} | Artisan Sourdough in Kampala, Uganda`,
@@ -37,9 +40,6 @@ export const metadata: Metadata = {
       url: "/logo.jpeg",
       type: "image/jpeg",
     },
-  },
-  verification: {
-    google: "BwtvijmS20Z7y3nUPJs4Xv1EgBv0f9EgcptqzX8TOW4",
   },
 };
 
