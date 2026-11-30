@@ -14,7 +14,7 @@ import QueryProvider from "./query-provider";
 
 export const metadata: Metadata = {
   verification: {
-    google: "BwtvijmS20Z7y3nUPJs4Xv1EgBv0f9EgcptqzX8TOW4",
+    google: "EQrvF3CwMIne_jC_bKkbbiauE2GE0MwXQciKocLmDzI",
   },
   metadataBase: new URL(SITE_URL),
   title: {
