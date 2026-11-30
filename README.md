@@ -14,6 +14,14 @@ Set `BAKERY_API_URL` to the backend origin without an `/api` suffix (for example
 
 The shop renders every active, published product family returned by the catalog, with each sale option and price taken from its variants. Categories, flavours, publication dates, and bestseller/new badges are also sourced from the response. Products without an image use the local bakery-themed placeholder across product cards, details, collections, and the bag. Catalog-dependent storefront pages poll the same-origin catalog route every 10 seconds while the tab is visible and refresh when the user returns to it; updates do not navigate away or reset the current filters, sort, or scroll position. Search and category/flavour filters use live product data; the draggable maximum-price filter ranges from UGX 0 to UGX 500,000 in UGX 1,000 steps, and can be reset with the other filters. The homepage retains editorial imagery and copy, but its collection links and product cards are populated from the backend.
 
+## Search engine optimization
+
+The canonical website origin is `https://www.thesourdoughbakers.com`. Next.js metadata provides page titles, descriptions, canonical URLs, and social previews; public product and collection metadata is derived from the published backend catalog. The backend's validated company settings supply business identity and social profile links for local-business structured data. Do not add social URLs or product claims that are not published and verified by the bakery.
+
+`/robots.txt` allows public pages and excludes API routes. `/sitemap.xml` lists evergreen pages and currently published products and collections, refreshing with the catalog. Search-facing copy naturally describes the bakery, sourdough, and gluten-free bakes in Uganda. Keep gluten-free statements limited to offerings and handling practices the bakery can verify; the catalog currently does not expose a product-level gluten-free attribute, so product-specific dietary markup must wait for an explicit backend field.
+
+After deployment, verify `https://www.thesourdoughbakers.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools, then monitor indexing, queries, impressions, clicks, and conversions. Google site verification is configured in the app metadata; confirm ownership in Search Console before relying on its reports. Use the Rich Results Test and Schema.org validator to review structured data after any catalog or backend contract changes.
+
 ## Shopping bag and demo checkout
 
 The bag stores backend variant IDs in browser local storage under `sourdough-bag-v2`. Previous mock-catalog bags are cleared because their product IDs cannot be mapped safely to backend variants. Checkout validates customer details, simulates order creation, and stores a demo confirmation under `sourdough-last-order`; it clears the bag and routes to `/confirmation`. No real payment processing, order persistence, or form delivery is configured.
