@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { signStorefrontProxyIdentity } from './storefront-proxy-identity'
 
 const noStoreHeaders = { 'Cache-Control': 'no-store, max-age=0' }
 
@@ -26,6 +27,21 @@ export async function forwardStorefrontPost(request: Request, backendPath: strin
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     const idempotencyKey = request.headers.get('Idempotency-Key')
     if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey
+    if (backendPath === '/api/storefront/order-requests') {
+      try {
+        Object.assign(headers, signStorefrontProxyIdentity({
+          request,
+          backendPath,
+          secret: process.env.STOREFRONT_PROXY_SIGNING_SECRET,
+          trustedClientIpHeader: process.env.STOREFRONT_TRUSTED_CLIENT_IP_HEADER,
+        }))
+      } catch {
+        return NextResponse.json(
+          { error: 'Secure order request handling is not configured for this website.' },
+          { status: 503, headers: noStoreHeaders },
+        )
+      }
+    }
     const response = await fetch(new URL(backendPath, backendUrl), {
       method: 'POST',
       headers,
