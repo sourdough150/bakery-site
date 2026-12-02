@@ -54,15 +54,28 @@
   grid-column: 1 / -1;
   display: flex;
   align-items: flex-start;
+  flex: 0 0 100%;
   gap: 9px;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.5;
 }
 
+.newsletter form {
+  flex-wrap: wrap;
+}
+
+.newsletter form > .newsletter-status {
+  position: static;
+  flex-basis: 100%;
+}
+
 .newsletter-consent input {
   flex: 0 0 auto;
   margin-top: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   accent-color: var(--olive);
 }
 
@@ -70,4 +83,225 @@
   padding: 10px 12px;
   border: 1px solid var(--border);
   background: var(--ivory);
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer .footer-social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--espresso);
+}
+
+.social-links svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+.social-links svg [fill='none'] {
+  fill: none;
+}
+
+.footer-bottom button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer-bottom button:hover,
+.policy-inline-link:hover {
+  color: var(--bronze);
+}
+
+.policy-dialog {
+  width: min(820px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(88vh, 900px);
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--ivory);
+  color: var(--espresso);
+  box-shadow: 0 24px 80px #0004;
+}
+
+.policy-dialog::backdrop {
+  background: #201812a8;
+  backdrop-filter: blur(3px);
+}
+
+.policy-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 30px 19px;
+}
+
+.policy-dialog-header h2 {
+  margin: 7px 0 0;
+  font: 400 clamp(32px, 5vw, 46px)/1 'Cormorant Garamond', serif;
+}
+
+.policy-dialog-close {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--border);
+  background: transparent;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.policy-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.policy-tabs button {
+  padding: 10px 13px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.policy-tabs button[aria-selected='true'] {
+  border-bottom-color: var(--olive);
+  color: var(--espresso);
+}
+
+.policy-content {
+  max-height: min(62vh, 620px);
+  overflow: auto;
+  padding: 22px 30px 30px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.policy-content h3 {
+  margin: 23px 0 7px;
+  font: 500 23px/1.1 'Cormorant Garamond', serif;
+}
+
+.policy-content p {
+  margin: 0 0 14px;
+  color: #62584d;
+}
+
+.policy-content ul {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 15px;
+  padding-left: 20px;
+  color: #62584d;
+}
+
+.policy-content a {
+  color: var(--olive);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.policy-content .policy-updated {
+  margin-bottom: 11px;
+  color: var(--bronze);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.checkout-terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.checkout-terms label {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.checkout-terms input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: var(--olive);
+}
+
+.policy-inline-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--olive);
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.checkout-terms-note {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.checkout-terms-warning {
+  margin: -5px 0 0;
+  color: #8a5b21;
+  font-size: 10px;
+}
+
+@media(max-width:650px) {
+  .policy-dialog {
+    width: calc(100vw - 20px);
+    max-height: 92vh;
+  }
+
+  .policy-dialog-header {
+    padding: 21px 19px 16px;
+  }
+
+  .policy-tabs {
+    gap: 0;
+    padding: 0 13px;
+  }
+
+  .policy-tabs button {
+    flex: 1;
+    padding: 10px 7px;
+  }
+
+  .policy-content {
+    max-height: 66vh;
+    padding: 18px 20px 25px;
+    font-size: 11px;
+  }
 }

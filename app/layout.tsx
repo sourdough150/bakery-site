@@ -36,10 +36,19 @@ export const metadata: Metadata = {
     images: [DEFAULT_SOCIAL_IMAGE],
   },
   icons: {
-    icon: {
-      url: "/logo.jpeg",
-      type: "image/jpeg",
-    },
+    icon: [
+      {
+        url: "/logo%20-%20192x192.png",
+        type: "image/png",
+        sizes: "192x192",
+      },
+      {
+        url: "/logo%20512x512.png",
+        type: "image/png",
+        sizes: "512x512",
+      },
+    ],
+    apple: "/logo%20-%20192x192.png",
   },
 };
 
